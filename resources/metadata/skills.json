@@ -1,14 +1,18 @@
 [
   {
-    "category": "Frontend",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS"]
+    "category": "Web",
+    "stack": ["TypeScript", "Next.js", "React", "Tailwind CSS"]
   },
   {
-    "category": "Backend & Database",
-    "stack": ["Node.js", "PostgreSQL", "MySQL"]
+    "category": "Database",
+    "stack": ["PostgreSQL", "MySQL"]
   },
   {
     "category": "Tools",
     "stack": ["Git", "Docker"]
+  },
+  {
+    "category": "Languages",
+    "stack": ["Indonesian (Native)", "English (Mid)", "Japanese (Basic)"]
   }
 ]

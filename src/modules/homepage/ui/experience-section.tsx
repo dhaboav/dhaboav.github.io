@@ -23,14 +23,9 @@ const EXP_LIMIT = 4;
 
 export function ExperienceSection() {
   const { ui, data } = useI18n();
-  const [showAll, setShowAll] = useState({ exp: false, skill: false });
-  const toggleShow = (key: 'exp' | 'skill') => {
-    setShowAll((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
-
-  // Data slicing
-  const countExp = data.experience.length - EXP_LIMIT;
-  const visibleExp = showAll.exp ? data.experience : data.experience.slice(0, EXP_LIMIT);
+  const [expanded, setExpanded] = useState(false);
+  const countExp = Math.max(0, data.experience.length - EXP_LIMIT);
+  const visibleExp = expanded ? data.experience : data.experience.slice(0, EXP_LIMIT);
 
   return (
     <section id="experiences" className="section-container">
@@ -42,45 +37,60 @@ export function ExperienceSection() {
         />
 
         <div className="mt-8 flex flex-col" aria-label="experiences">
-          {visibleExp.map((exp) => {
-            const last = exp.id - 1 === visibleExp.length - 1;
-
-            return (
-              <div key={exp.id} className="flex gap-3">
-                <div className="flex flex-col items-center">
-                  <span
-                    className={cn(
-                      'mt-1.5 size-3 shrink-0 rounded-full',
-                      exp.id === 1 ? 'bg-primary' : 'bg-secondary',
-                    )}
-                    aria-hidden="true"
-                  />
-
-                  {!last && <span className="w-px flex-1 bg-border" aria-hidden="true" />}
-                </div>
-
-                <div className={last ? 'min-w-0 flex-1' : 'min-w-0 flex-1 pb-6'}>
-                  <ExperienceCard {...exp} />
-                </div>
-              </div>
-            );
-          })}
+          {visibleExp.map((exp, index) => (
+            <ExperienceTimeline
+              key={exp.id}
+              exp={exp}
+              isFirst={index === 0}
+              isLast={index === visibleExp.length - 1}
+            />
+          ))}
         </div>
+
         <ShowMore
-          expanded={showAll.exp}
+          expanded={expanded}
           hiddenCount={countExp}
-          onToggle={() => toggleShow('exp')}
-          label={countExp === 1 ? 'exp' : 'exps'}
+          onToggle={() => setExpanded((prev) => !prev)}
         />
       </div>
     </section>
   );
 }
 
+// Helper
+function ExperienceTimeline({
+  exp,
+  isFirst,
+  isLast,
+}: {
+  exp: ExperienceItem;
+  isFirst: boolean;
+  isLast: boolean;
+}) {
+  return (
+    <div className="flex gap-3">
+      <div className="flex flex-col items-center">
+        <span
+          className={cn(
+            'mt-1.5 size-3 shrink-0 rounded-full',
+            isFirst ? 'bg-primary' : 'bg-secondary',
+          )}
+          aria-hidden="true"
+        />
+        {!isLast && <span className="w-px flex-1 bg-border" aria-hidden="true" />}
+      </div>
+
+      <div className={cn('min-w-0 flex-1', !isLast && 'pb-6')}>
+        <ExperienceCard {...exp} />
+      </div>
+    </div>
+  );
+}
+
 function ExperienceCard({ id, tags = [], highlights = [], ...props }: ExperienceItem) {
-  const [open, setOpen] = useState(id === 1);
   const isTags = tags.length > 0;
   const isHighlights = highlights.length > 0;
+  const [open, setOpen] = useState(id === 1 && Boolean(props.description || isHighlights));
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="group w-full">

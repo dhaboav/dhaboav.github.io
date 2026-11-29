@@ -1,54 +1,81 @@
 {
   "hero": {
     "tag": {
-      "jobTitle": "Full-Stack Web Developer",
+      "jobTitle": "Software Developer",
       "location": "Indonesia"
     },
-    "subtitle": "Full-stack developer focused on building functional web applications with Next.js, React, TypeScript, and SQL databases.",
-    "tagline": "open to work",
+    "subtitle": "Focused on solving real-world problems by building functional applications that bridge user needs and business logic.",
+    "tagline": "open to collaborations",
     "resumeLink": "resume-en"
   },
   "about": {
     "subtitle": "Building practical software",
-    "description": "I build full-stack web applications, combining UI with backend services. I focus on writing maintainable code and solving real-world problems through web development. Outside programming, I enjoy reading books, watching anime, and playing games.",
+    "description": "I'm a software developer who enjoys building practical software and solving real-world problems. I value clean, maintainable code and continuous learning. Outside of programming, I enjoy reading, watching anime, and playing games.",
     "data": {
-      "basedIn": "Banyuwangi, Indonesia",
-      "focus": "Full-Stack Web Development  ",
-      "currently": "Building web apps with Next.js and PostgreSQL",
-      "openTo": "Full-time roles / Freelance"
+      "location": "Banyuwangi, Indonesia",
+      "focus": "Full-Stack Web Development",
+      "currentWork": "Building web apps with Next.js and PostgreSQL",
+      "availability": "Full-time roles / Freelance"
     }
   },
   "experience": [
     {
       "id": 1,
-      "jobtitle": "Embedded Systems Engineer",
-      "description": "Contributed to securing national funding from Belmawa DIKTI for a citrus fruit taste analysis research project. Took full responsibility for hardware design, wiring, and sensor calibration on Raspberry Pi, while developing embedded software to seamlessly integrate camera data into the computational analysis model."
-    },
-    {
-      "id": 2,
       "badge": "Education",
       "jobtitle": "B.S. in Computer Science"
     },
     {
+      "id": 2,
+      "badge": "Research",
+      "jobtitle": "Embedded Systems Engineer — PKM-RE",
+      "description": "Responsible for embedded hardware development and system integration for a research project on Pontianak orange flavor analysis using a Raspberry Pi Camera.",
+      "highlights": [
+        "Contributed to a research project funded nationally by Belmawa DIKTI through the Student Creativity Program (PKM-RE).",
+        "Configured Raspberry Pi hardware, including wiring and sensor setup.",
+        "Integrated camera and sensor data acquisition with the computational analysis model."
+      ]
+    },
+    {
       "id": 3,
-      "jobtitle": "Lead Programmer & Member — KRSBI-B Division",
-      "description": "Led cross-functional coordination and integrated software-hardware components for competition robots. Built a desktop basestation app for real-time Wi-Fi control and developed OpenCV computer vision for object tracking."
+      "badge": "Organization",
+      "jobtitle": "Team Lead & Core Programmer — KRSBI-B Division",
+      "description": "Responsible for leading the robotics team and researching edge-based computer vision and robot control using NVIDIA Jetson Nano, ROS 2, and SSD object detection.",
+      "highlights": [
+        "Led the team in developing and improving the competition robot's software and hardware systems.",
+        "Researched edge computing with NVIDIA Jetson Nano, integrating ROS 2 and SSD-based object detection for onboard computer vision and robot control."
+      ]
+    },
+    {
+      "id": 4,
+      "badge": "Organization",
+      "jobtitle": "Core Programmer — KRSBI-B Division",
+      "description": "Responsible for robot control application development, color-based computer vision, and Arduino serial communication.",
+      "highlights": [
+        "Built a desktop basestation to control two soccer robots simultaneously over Wi-Fi.",
+        "Implemented OpenCV color detection to identify the ball, goals, robots, and obstacles.",
+        "Converted detected objects' pixel coordinates into approximate real-world positions through camera calibration and transmitted them to Arduino via serial communication."
+      ]
     }
   ],
   "project": [
     {
       "id": 1,
-      "title": "Bookshelf Management System",
-      "description": "Full-stack web application built with Next.js, TypeScript, and PostgreSQL for managing personal book collections."
+      "title": "Bookshelf & Reading Tracker App",
+      "description": "Personal web bookshelf for organizing books and tracking reading progress."
     },
     {
       "id": 2,
-      "title": "Photo Format Validation Service",
-      "description": "Backend service built with FastAPI for automated photo validation and processing workflows."
+      "title": "Automated ID Photo Validator",
+      "description": "A FastAPI-based backend service that validates ID photos using computer vision. It checks single-person presence, blue or red background colors, and clothing similarity against organization-provided reference images, returning similarity scores and pass/fail results."
+    },
+    {
+      "id": 3,
+      "title": "Multi-Robot Control Basestation",
+      "description": "A desktop application for controlling two KRSBI-B soccer robots simultaneously over Wi-Fi."
     }
   ],
   "contact": {
-    "description": "Open for full-stack web developer roles, freelance projects, or technical chats. Feel free to reach out — I check messages daily.",
+    "description": "Open to job opportunities, collaborations, and new challenges. Feel free to reach out!",
     "notification": {
       "success": "Message sent successfully",
       "failure": "Failed to send message",

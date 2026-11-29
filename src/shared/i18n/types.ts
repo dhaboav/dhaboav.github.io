@@ -1,15 +1,18 @@
-export type SupportedLang = 'en' | 'id';
-export type Localized<T> = Record<SupportedLang, T>;
-export type LangContextType = {
-  lang: SupportedLang;
-  setLang: (lang: SupportedLang) => void;
-};
+import type { AboutMeInfo } from '../types';
 
 export const languages = [
   { flag: '🇺🇸', label: 'en', full: 'English' },
   { flag: '🇮🇩', label: 'id', full: 'Indonesia' },
 ] as const;
 
+export type SupportedLang = (typeof languages)[number]['label'];
+export type Localized<T> = Record<SupportedLang, T>;
+export type LangContextType = {
+  lang: SupportedLang;
+  setLang: (lang: SupportedLang) => void;
+};
+
+// General UI
 interface Navbar {
   aboutLabel: string;
   experienceLabel: string;
@@ -18,42 +21,32 @@ interface Navbar {
   blogLabel: string;
 }
 
+interface ShowmoreButton {
+  expand: string;
+  collapse: string;
+}
+
+// Homepage Sections
+interface Section {
+  sectionTitle: string;
+  subtitle: string;
+}
+
 interface HeroSection {
   projectLabel: string;
   resumeLabel: string;
   blogLabel: string;
 }
 
-interface AboutSection {
-  sectionTitle: string;
-  subtitle: string;
-  labels: {
-    basedIn: string;
-    focus: string;
-    currently: string;
-    openTo: string;
-  };
+interface AboutSection extends Section {
+  labels: AboutMeInfo;
 }
 
-interface ExperienceSection {
-  sectionTitle: string;
-  subtitle: string;
+interface ExperienceSection extends Section {
   skillsLabel: string;
 }
 
-interface ProjectSection {
-  sectionTitle: string;
-  subtitle: string;
-}
-
-interface ShowmoreButton {
-  showLessLabel: string;
-  showMoreLabel: string;
-}
-
-interface ContactSection {
-  sectionTitle: string;
-  subtitle: string;
+interface ContactSection extends Section {
   formLabels: {
     name: string;
     message: string;
@@ -66,12 +59,7 @@ interface ContactSection {
   submitButton: string;
 }
 
-interface NotfoundPage {
-  sectionTitle: string;
-  subtitle: string;
-  backButtonLabel: string;
-}
-
+// Pages
 interface BlogPage {
   headerTag: string;
   headerTitle: {
@@ -88,15 +76,22 @@ interface BlogDetail {
   backButtonLabel: string;
 }
 
+interface NotfoundPage extends Section {
+  backButtonLabel: string;
+}
+
+// Renderer
 export interface Translations {
   navbar: Navbar;
+  showMore: ShowmoreButton;
+
   hero: HeroSection;
   about: AboutSection;
   experience: ExperienceSection;
-  project: ProjectSection;
-  showMore: ShowmoreButton;
+  project: Section;
   contact: ContactSection;
-  notfoundPage: NotfoundPage;
+
   blogPage: BlogPage;
   blogDetail: BlogDetail;
+  notfoundPage: NotfoundPage;
 }

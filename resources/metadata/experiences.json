@@ -1,18 +1,26 @@
 [
   {
     "id": 1,
-    "timeperiod": "2024",
-    "workplace": "UNTAN"
-  },
-  {
-    "id": 2,
     "timeperiod": "2021 — 2025",
     "workplace": "Universitas Tanjungpura, Pontianak",
     "tags": ["GPA 3.74"]
   },
   {
+    "id": 2,
+    "timeperiod": "May — Jul 2024",
+    "workplace": "Tim Peras Jeruk",
+    "tags": ["Embedded Systems"]
+  },
+  {
     "id": 3,
-    "timeperiod": "2022 — 2024",
-    "workplace": "Team Robotic FT UNTAN"
+    "timeperiod": "2023 — 2024",
+    "workplace": "Team Robotic FT UNTAN",
+    "tags": ["Robotics", "ROS 2", "Computer Vision", "Edge Computing"]
+  },
+  {
+    "id": 4,
+    "timeperiod": "2022 — 2023",
+    "workplace": "Team Robotic FT UNTAN",
+    "tags": ["Robotics", "Python", "OpenCV", "GUI Development"]
   }
 ]

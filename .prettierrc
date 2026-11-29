@@ -3,13 +3,11 @@
   "singleQuote": true,
   "printWidth": 100,
   "htmlWhitespaceSensitivity": "css",
-  "plugins": [
-    "prettier-plugin-tailwindcss",
-    "@trivago/prettier-plugin-sort-imports"
-  ],
+  "plugins": ["prettier-plugin-tailwindcss", "@trivago/prettier-plugin-sort-imports"],
   "importOrder": [
     "<BUILTIN_MODULES>",
     "<THIRD_PARTY_MODULES>",
+    "^@resources/(.*)$",
     "^@/(.*)$",
     "^[./]"
   ],

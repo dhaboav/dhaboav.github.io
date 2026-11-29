@@ -69,11 +69,13 @@ export function BlogListPage() {
             })}
           </div>
         )}
-        <BlogPagination
-          currentPage={metadata.current_page}
-          totalPages={metadata.total_page}
-          className="py-4"
-        />
+        {metadata.total_page > 1 && (
+          <BlogPagination
+            currentPage={metadata.current_page}
+            totalPages={metadata.total_page}
+            className="py-4"
+          />
+        )}
       </main>
     </section>
   );

@@ -2,7 +2,6 @@ import profileImage from '@resources/assets/profile.avif';
 
 import { personalData } from '@/shared/data/index';
 import { useI18n } from '@/shared/i18n/useI18n';
-import { Card, CardContent } from '@/shared/ui/card';
 
 import { SectionHeading } from './section-heading';
 
@@ -11,10 +10,10 @@ export function AboutSection() {
   const { subtitle, sectionTitle, labels } = ui.about;
   const t = data.about;
   const about = [
-    { label: labels.basedIn, value: t.data.basedIn },
+    { label: labels.location, value: t.data.location },
     { label: labels.focus, value: t.data.focus },
-    { label: labels.currently, value: t.data.currently },
-    { label: labels.openTo, value: t.data.openTo },
+    { label: labels.currentWork, value: t.data.currentWork },
+    { label: labels.availability, value: t.data.availability },
   ];
 
   return (
@@ -43,21 +42,49 @@ export function AboutSection() {
               <p>{t.description}</p>
             </div>
 
-            <dl className="mt-8 grid gap-3 md:grid-cols-2">
-              {about.map((f, index) => (
-                <Card key={index}>
-                  <CardContent>
-                    <p className="text-muted-foreground font-mono text-xs tracking-[0.15em] uppercase">
-                      {f.label}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold">{f.value}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </dl>
+            <EditorCard data={about} />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+// Helper
+function EditorCard({
+  data,
+}: {
+  data: {
+    label: string;
+    value: string;
+  }[];
+}) {
+  return (
+    <div className="border-border bg-card min-w-0 overflow-hidden border">
+      <div className="border-border flex items-center border-b" aria-label="editor-tab">
+        <div className="border-border bg-background flex shrink-0 items-center gap-2 border-r border-b-2 border-b-primary p-3">
+          <span className="text-xs font-bold text-blue-400">TS</span>
+          <span className="text-xs lg:text-sm">status.ts</span>
+        </div>
+      </div>
+
+      <div
+        className="p-4 font-mono text-xs leading-relaxed lg:text-[13px] space-y-1"
+        aria-label="editor=content"
+      >
+        {data.map((item) => (
+          <div key={item.label} className="grid lg:grid-cols-[20%_1fr]">
+            <p className="text-foreground min-w-0 wrap-break-word">
+              <span className="text-primary">$</span> {item.label}
+            </p>
+
+            <span className="text-muted-foreground min-w-0 wrap-break-word">{item.value}</span>
+          </div>
+        ))}
+        <p className="text-muted-foreground">
+          <span className="text-primary">$</span> <span className="blink-cursor">▍</span>
+        </p>
+      </div>
+    </div>
   );
 }

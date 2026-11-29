@@ -1,24 +1,24 @@
 {
   "navbar": {
-    "aboutLabel": "Tentang",
+    "aboutLabel": "Profil",
     "experienceLabel": "Pengalaman",
-    "projectLabel": "Proyek",
+    "projectLabel": "Portofolio",
     "contactLabel": "Kontak",
-    "blogLabel": "Blog"
+    "blogLabel": "Tulisan"
   },
   "hero": {
-    "projectLabel": "Lihat Proyek",
+    "projectLabel": "Portofolio",
     "resumeLabel": "Resume",
-    "blogLabel": "Baca Artikel"
+    "blogLabel": "Tulisan"
   },
   "about": {
     "sectionTitle": "Tentang saya",
     "subtitle": "profil kreator",
     "labels": {
-      "basedIn": "lokasi",
-      "focus": "fokus",
-      "currently": "saat ini",
-      "openTo": "terbuka untuk"
+      "location": "Lokasi",
+      "focus": "Fokus",
+      "currentWork": "Lagi ngerjain",
+      "availability": "Terbuka untuk"
     }
   },
   "experience": {
@@ -31,8 +31,8 @@
     "subtitle": "proyek open source"
   },
   "showMore": {
-    "showLessLabel": "tutup",
-    "showMoreLabel": "lihat"
+    "expand": "Buka",
+    "collapse": "Tutup"
   },
   "contact": {
     "sectionTitle": "Kontak",

@@ -62,8 +62,7 @@ export function Navbar() {
       )}
     >
       <div className="content-container nav">
-        {/* Desktop Navigation */}
-        <nav className="grid grid-cols-[1fr_auto_auto] items-center gap-4">
+        <nav className="grid grid-cols-[1fr_auto_auto] items-center gap-4" aria-label="desktop-nav">
           <HashLink to="/#home" aria-label="logo">
             <h1 className="font-mono text-base font-bold">
               <span className="text-primary">~/</span>
@@ -94,13 +93,13 @@ export function Navbar() {
           </button>
         </nav>
 
-        {/* Mobile Navigation */}
         <nav
           ref={menuRef}
           className={cn(
             'text-foreground/80 flex-col gap-2 pt-6 md:hidden',
             isOpen ? 'flex' : 'hidden',
           )}
+          aria-label="mobile-nav"
         >
           {navLinks.map((link) => (
             <HashLink key={link.href} to={link.href} onClick={closeMenu} className="text-sm">

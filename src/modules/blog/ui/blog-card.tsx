@@ -9,7 +9,7 @@ export function BlogCard({ id, ...props }: BlogItem) {
   const { ui, lang } = useI18n();
 
   return (
-    <div className="group flex flex-col transition-all p-4 border-b border-border">
+    <div className="group flex flex-col transition-all p-2 border-b border-border">
       {/* Tag + Title */}
       <div className="flex-1">
         <div className="mb-2 flex items-center gap-3 font-mono text-xs font-bold">

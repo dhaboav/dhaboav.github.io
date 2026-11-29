@@ -1,6 +1,9 @@
 import type { ComponentType, SVGProps } from 'react';
 
-interface heroSectionData {
+import type { AboutMeInfo } from '@/shared/types';
+
+// Section
+interface HeroSectionData {
   tag: {
     jobTitle: string;
     location: string;
@@ -10,17 +13,22 @@ interface heroSectionData {
   resumeLink: string;
 }
 
-interface aboutSectionData {
+interface AboutSectionData {
   subtitle: string;
   description: string;
-  data: {
-    basedIn: string;
-    focus: string;
-    currently: string;
-    openTo: string;
+  data: AboutMeInfo;
+}
+
+interface ContactSectionData {
+  description: string;
+  notification: {
+    success: string;
+    failure: string;
+    pending: string;
   };
 }
 
+// Items
 export interface SkillItem {
   category: string;
   stack: string[];
@@ -55,24 +63,22 @@ export interface BlogItem {
   excerpt: string;
 }
 
-interface contactSectionData {
-  description: string;
-  notification: {
-    success: string;
-    failure: string;
-    pending: string;
-  };
-}
-
+// Renderer
 export interface dynamicData {
-  hero: heroSectionData;
-  about: aboutSectionData;
+  hero: HeroSectionData;
+  about: AboutSectionData;
   experience: ExperienceItem[];
   project: ProjectItem[];
-  contact: contactSectionData;
+  contact: ContactSectionData;
 }
 
-export type personalInfo = {
+// Fixed data
+export type SNSItem = {
+  logo: ComponentType<SVGProps<SVGSVGElement>>;
+  href: string;
+};
+
+export interface PersonalInfo {
   name: string;
   brandName: string;
   sns: {
@@ -80,9 +86,8 @@ export type personalInfo = {
     linkedin: string;
     instagram: string;
   };
-};
+}
 
-export type snsItem = {
-  logo: ComponentType<SVGProps<SVGSVGElement>>;
-  href: string;
-};
+// Types
+export type ProjectMetadata = Pick<ProjectItem, 'id' | 'techStack' | 'repoLink' | 'demoLink'>;
+export type ExperienceMetadata = Pick<ExperienceItem, 'id' | 'timeperiod' | 'workplace' | 'tags'>;

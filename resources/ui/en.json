@@ -1,7 +1,7 @@
 {
   "navbar": {
     "aboutLabel": "About",
-    "experienceLabel": "Experiences",
+    "experienceLabel": "Experience",
     "projectLabel": "Projects",
     "contactLabel": "Contact",
     "blogLabel": "Blogs"
@@ -15,10 +15,10 @@
     "sectionTitle": "About me",
     "subtitle": "who is behind the commits",
     "labels": {
-      "basedIn": "based in",
-      "focus": "focus",
-      "currently": "currently",
-      "openTo": "open to"
+      "location": "Location",
+      "focus": "Focus",
+      "currentWork": "Currently",
+      "availability": "Open to"
     }
   },
   "experience": {
@@ -31,8 +31,8 @@
     "subtitle": "things shipped in the open"
   },
   "showMore": {
-    "showLessLabel": "show less",
-    "showMoreLabel": "show more"
+    "expand": "Show More",
+    "collapse": "Show Less"
   },
   "contact": {
     "sectionTitle": "Contact",

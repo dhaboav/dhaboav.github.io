@@ -1,35 +1,33 @@
-import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
+import { cn } from 'cn';
+import { ChevronDownIcon } from 'lucide-react';
 
 import { useI18n } from '@/shared/i18n/useI18n';
+import { Button } from '@/shared/ui/button';
 
 interface ShowMoreProps {
   expanded: boolean;
   hiddenCount: number;
   onToggle: () => void;
-  label?: string;
 }
 
-export function ShowMore({ expanded, hiddenCount, onToggle, label = 'items' }: ShowMoreProps) {
+export function ShowMore({ expanded, hiddenCount, onToggle }: ShowMoreProps) {
   if (hiddenCount <= 0 && !expanded) return null;
-
-  const Icon = expanded ? ChevronUpIcon : ChevronDownIcon;
   const { ui } = useI18n();
+  const { showMore } = ui;
+  const label = expanded ? showMore.collapse : `${showMore.expand} (${hiddenCount})`;
 
   return (
     <div className="mt-6 flex flex-col items-center gap-3">
-      <div className="via-border h-px w-full bg-linear-to-r from-transparent to-transparent" />
-
-      <button
-        type="button"
+      <span className="via-border h-px w-full bg-linear-to-r from-transparent to-transparent" />
+      <Button
+        variant="ghost"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="border-border bg-card text-muted-foreground hover:border-primary hover:text-primary inline-flex min-h-11 items-center gap-2 rounded-md border px-4 font-mono text-xs transition-colors"
+        className="inline-flex items-center font-mono text-xs"
       >
-        <Icon />
-        {expanded
-          ? ui.showMore.showLessLabel
-          : `${ui.showMore.showMoreLabel} ${hiddenCount} ${label}`}
-      </button>
+        <span>{label}</span>
+        <ChevronDownIcon className={cn('transition-transform', expanded && 'rotate-180')} />
+      </Button>
     </div>
   );
 }

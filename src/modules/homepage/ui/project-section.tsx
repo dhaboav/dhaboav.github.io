@@ -19,14 +19,14 @@ import { Github } from '@/shared/ui/sns-icon';
 import { SectionHeading } from './section-heading';
 import { ShowMore } from './show-more';
 
-const PROJECTS_PREVIEW = 3;
+const PROJECT_LIMIT = 3;
 
 export function ProjectSection() {
   const { ui, data } = useI18n();
   const { sectionTitle, subtitle } = ui.project;
-  const [showAll, setShowAll] = useState(false);
-  const visibleProject = showAll ? data.project : data.project.slice(0, PROJECTS_PREVIEW);
-  const countProject = data.project.length - PROJECTS_PREVIEW;
+  const [expanded, setExpanded] = useState(false);
+  const countProject = Math.max(0, data.project.length - PROJECT_LIMIT);
+  const visibleProject = expanded ? data.project : data.project.slice(0, PROJECT_LIMIT);
 
   return (
     <section id="projects" className="section-container">
@@ -38,16 +38,16 @@ export function ProjectSection() {
           ))}
         </div>
         <ShowMore
-          expanded={showAll}
+          expanded={expanded}
           hiddenCount={countProject}
-          onToggle={() => setShowAll((v) => !v)}
-          label={countProject === 1 ? 'project' : 'projects'}
+          onToggle={() => setExpanded((prev) => !prev)}
         />
       </div>
     </section>
   );
 }
 
+// Helper
 function ProjectCard({ ...props }: ProjectItem) {
   return (
     <Card className="lift flex flex-col">
@@ -56,7 +56,7 @@ function ProjectCard({ ...props }: ProjectItem) {
           <span className="text-primary">./</span>
           {props.title}
         </CardTitle>
-        <CardDescription className="text-muted-foreground text-sm leading-relaxed">
+        <CardDescription className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
           {props.description}
         </CardDescription>
       </CardHeader>
