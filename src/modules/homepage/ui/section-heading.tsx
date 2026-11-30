@@ -6,7 +6,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ index, title, note }: SectionHeadingProps) {
   return (
-    <div className="border-border grid md:grid-cols-[minmax(0,1fr)_auto] items-end border-b pb-4">
+    <div className="border-border grid items-end border-b pb-4 md:grid-cols-[minmax(0,1fr)_auto]">
       <div>
         <span className="text-primary font-mono text-xs">{index}</span>
         <h2 className="truncate text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>

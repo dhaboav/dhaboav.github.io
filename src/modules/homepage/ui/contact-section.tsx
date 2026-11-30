@@ -45,7 +45,7 @@ export function ContactSection() {
           <Card>
             <CardContent className="px-4 py-6 lg:p-6">
               <Form of={form} id="contact-form" onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid gap-4 lg:grid-cols-2 items-start">
+                <div className="grid items-start gap-4 lg:grid-cols-2">
                   <InputField
                     of={form}
                     path={['name']}
@@ -75,7 +75,7 @@ export function ContactSection() {
                     disabled={isLoading}
                     variant="outline"
                     onClick={() => reset(form)}
-                    className="h-12 px-6 font-medium bg-input"
+                    className="bg-input h-12 px-6 font-medium"
                   >
                     Cancel
                   </Button>

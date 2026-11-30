@@ -20,7 +20,7 @@ export function AboutSection() {
     <section id="about" className="section-container">
       <div className="content-container layout">
         <SectionHeading index="01" title={sectionTitle} note={subtitle} />
-        <div className="mt-10 grid gap-10 md:items-start md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+        <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:items-start">
           <div aria-label="profile">
             <img
               src={profileImage}
@@ -62,14 +62,14 @@ function EditorCard({
   return (
     <div className="border-border bg-card min-w-0 overflow-hidden border">
       <div className="border-border flex items-center border-b" aria-label="editor-tab">
-        <div className="border-border bg-background flex shrink-0 items-center gap-2 border-r border-b-2 border-b-primary p-3">
+        <div className="border-border bg-background border-b-primary flex shrink-0 items-center gap-2 border-r border-b-2 p-3">
           <span className="text-xs font-bold text-blue-400">TS</span>
           <span className="text-xs lg:text-sm">status.ts</span>
         </div>
       </div>
 
       <div
-        className="p-4 font-mono text-xs leading-relaxed lg:text-[13px] space-y-1"
+        className="space-y-1 p-4 font-mono text-xs leading-relaxed lg:text-[13px]"
         aria-label="editor=content"
       >
         {data.map((item) => (

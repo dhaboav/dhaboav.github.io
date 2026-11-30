@@ -66,9 +66,10 @@ interface BlogPage {
     part1: string;
     part2: string;
   };
+  latestBadge: string;
   searchPlaceholder: string;
-  noResultLabel: string;
-  readButtonLabel: string;
+  emptyState: string;
+  readButton: string;
 }
 
 interface BlogDetail {

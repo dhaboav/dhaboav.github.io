@@ -77,7 +77,7 @@ function ExperienceTimeline({
           )}
           aria-hidden="true"
         />
-        {!isLast && <span className="w-px flex-1 bg-border" aria-hidden="true" />}
+        {!isLast && <span className="bg-border w-px flex-1" aria-hidden="true" />}
       </div>
 
       <div className={cn('min-w-0 flex-1', !isLast && 'pb-6')}>
@@ -97,16 +97,16 @@ function ExperienceCard({ id, tags = [], highlights = [], ...props }: Experience
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs text-muted-foreground">{props.timeperiod}</span>
+            <span className="text-muted-foreground font-mono text-xs">{props.timeperiod}</span>
             {props.badge && <Badge className="bg-primary/80 rounded-sm">{props.badge}</Badge>}
           </div>
           <CardTitle className="text-base md:text-lg">{props.jobtitle}</CardTitle>
           <CardDescription>
             <p>{props.workplace}</p>
             {isTags && (
-              <div className="flex flex-wrap gap-1.5 mt-2">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {tags.map((tag) => (
-                  <Badge key={tag} variant="outline" className="font-mono text-[10px] rounded-none">
+                  <Badge key={tag} variant="outline" className="rounded-none font-mono text-[10px]">
                     {tag}
                   </Badge>
                 ))}
@@ -134,14 +134,14 @@ function ExperienceCard({ id, tags = [], highlights = [], ...props }: Experience
         </CardHeader>
 
         <CollapsibleContent className="px-(--card-spacing)">
-          <CardContent className="space-y-3 border-t pt-4 px-0 border-border">
-            <p className="text-sm leading-relaxed text-muted-foreground">{props.description}</p>
+          <CardContent className="border-border space-y-3 border-t px-0 pt-4">
+            <p className="text-muted-foreground text-sm leading-relaxed">{props.description}</p>
 
             {isHighlights && (
               <ul className="space-y-1.5">
                 {highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary/70" />
+                  <li key={item} className="text-muted-foreground flex items-start gap-2 text-sm">
+                    <span className="bg-primary/70 mt-2 size-1.5 shrink-0 rounded-full" />
                     <span className="leading-relaxed">{item}</span>
                   </li>
                 ))}

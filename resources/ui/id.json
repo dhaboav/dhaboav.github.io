@@ -59,9 +59,10 @@
       "part1": "Catatan",
       "part2": "Pembelajaran"
     },
+    "latestBadge": "Terbaru",
     "searchPlaceholder": "Cari",
-    "noResultLabel": "Tidak ada hasil untuk",
-    "readButtonLabel": "Baca Artikel"
+    "emptyState": "Tidak ada hasil untuk",
+    "readButton": "Baca Artikel"
   },
   "blogDetail": {
     "loadingPageLabel": "Memuat artikel",

@@ -55,10 +55,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'fixed top-0 inset-x-0 z-50 border-b transition-colors',
+        'fixed inset-x-0 top-0 z-50 border-b transition-colors',
         scrolled
           ? 'border-border bg-background/85 backdrop-blur-md'
-          : 'border-transparent bg-background',
+          : 'bg-background border-transparent',
       )}
     >
       <div className="content-container nav">
@@ -84,7 +84,7 @@ export function Navbar() {
             <LanguagePicker className="text-zinc-400" />
           </div>
 
-          <Toggle size="sm" className="text-zinc-400 " onClick={toggle}>
+          <Toggle size="sm" className="text-zinc-400" onClick={toggle}>
             {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
           </Toggle>
 

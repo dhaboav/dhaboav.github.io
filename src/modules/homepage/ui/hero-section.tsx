@@ -54,7 +54,7 @@ export function HeroSection() {
               download={`Resume ${personalData.name}`}
               className={buttonVariants({
                 variant: 'secondary',
-                className: 'h-12 px-6 bg-input hover:bg-input/80',
+                className: 'bg-input hover:bg-input/80 h-12 px-6',
               })}
             >
               <FileTextIcon className="h-4 w-4" /> {resumeLabel}
@@ -63,7 +63,7 @@ export function HeroSection() {
               to="/blog"
               className={buttonVariants({
                 variant: 'outline',
-                className: 'h-12 px-6 hover:border-border',
+                className: 'hover:border-border h-12 px-6',
               })}
             >
               <BookOpenIcon /> {blogLabel}
@@ -131,7 +131,7 @@ function TerminalCard({
           <div className="flex flex-wrap gap-2">
             {langs.flatMap((item) =>
               item.stack.map((language) => (
-                <Badge key={language} className="rounded-none bg-primary/20 text-primary">
+                <Badge key={language} className="bg-primary/20 text-primary rounded-none">
                   {language}
                 </Badge>
               )),
@@ -149,11 +149,11 @@ function TerminalCard({
 
 function TechStack({ category, stack }: SkillItem) {
   return (
-    <div className="grid md:grid-cols-[20%_1fr] md:items-center items-start">
+    <div className="grid items-start md:grid-cols-[20%_1fr] md:items-center">
       <p className="min-w-0 wrap-break-word">{category}:</p>
       <div className="flex min-w-0 flex-wrap gap-2">
         {stack.map((item) => (
-          <Badge key={item} className="rounded-none bg-primary/20 text-primary">
+          <Badge key={item} className="bg-primary/20 text-primary rounded-none">
             {item}
           </Badge>
         ))}

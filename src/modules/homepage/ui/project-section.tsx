@@ -56,14 +56,14 @@ function ProjectCard({ ...props }: ProjectItem) {
           <span className="text-primary">./</span>
           {props.title}
         </CardTitle>
-        <CardDescription className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
+        <CardDescription className="text-muted-foreground line-clamp-3 text-sm leading-relaxed">
           {props.description}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex flex-row flex-wrap items-center gap-2">
           {props.techStack.map((item, index) => (
-            <Badge key={index} className="font-mono text-xs bg-border text-foreground">
+            <Badge key={index} className="bg-border text-foreground font-mono text-xs">
               {item}
             </Badge>
           ))}
@@ -71,7 +71,7 @@ function ProjectCard({ ...props }: ProjectItem) {
       </CardContent>
       <CardFooter
         className={cn(
-          'bg-transparent grid gap-2 border-0',
+          'grid gap-2 border-0 bg-transparent',
           props.demoLink ? 'grid-cols-2' : 'grid-cols-1',
         )}
       >
@@ -81,7 +81,7 @@ function ProjectCard({ ...props }: ProjectItem) {
           rel="noreferrer"
           className={buttonVariants({
             variant: 'outline',
-            className: 'gap-2 bg-input font-mono text-xs hover:border-primary hover:bg-transparent',
+            className: 'bg-input hover:border-primary gap-2 font-mono text-xs hover:bg-transparent',
           })}
         >
           <Github />

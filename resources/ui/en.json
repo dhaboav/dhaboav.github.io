@@ -59,9 +59,10 @@
       "part1": "Learning",
       "part2": "Notes"
     },
+    "latestBadge": "Latest",
     "searchPlaceholder": "Type to search",
-    "noResultLabel": "No results found for",
-    "readButtonLabel": "Read Article"
+    "emptyState": "No results found for",
+    "readButton": "Read Article"
   },
   "blogDetail": {
     "loadingPageLabel": "Loading the article",
