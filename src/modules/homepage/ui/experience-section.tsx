@@ -15,9 +15,9 @@ import {
   CardTitle,
 } from '@/shared/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/shared/ui/collapsible';
+import { ShowMore } from '@/shared/ui/show-more';
 
 import { SectionHeading } from './section-heading';
-import { ShowMore } from './show-more';
 
 const EXP_LIMIT = 4;
 

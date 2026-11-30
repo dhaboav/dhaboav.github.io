@@ -31,7 +31,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--input);
   --color-secondary-foreground: var(--foreground);
-  --color-muted: var(--secondary);
+  --color-muted: var(--input);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--secondary);
   --color-accent-foreground: var(--foreground);

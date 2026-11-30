@@ -10,11 +10,11 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 
 const blogCardVariants = cva(
-  'hover:border-primary group border-border flex h-full flex-col rounded-lg border p-4 transition-all',
+  'hover:border-primary group border-border bg-background relative flex h-full flex-col rounded-lg border p-4 transition-all',
   {
     variants: {
       variant: {
-        hero: 'lift border-primary bg-primary/10 rounded-xl md:p-12',
+        hero: 'lift border-primary before:bg-primary/15 rounded-xl before:absolute before:inset-0 md:p-12',
         wide: '',
         side: '',
         default: '',
@@ -38,12 +38,15 @@ export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
   const formattedDate = formatDate(blog.dateISO, lang);
 
   return (
-    <div data-variant={variant} className={cn(blogCardVariants({ variant: variant }))}>
-      <div className="flex-1" aria-label="tag-and-title">
+    <div data-variant={variant} className={cn(blogCardVariants({ variant }))}>
+      <div className="flex-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3 font-mono text-xs font-bold">
             <span className="text-foreground/70">/0{blog.id}</span>
-            <span className="bg-foreground group-hover:bg-primary h-px w-8 transition-all duration-300 group-hover:w-12" />
+            <span
+              aria-hidden="true"
+              className="bg-foreground group-hover:bg-primary h-px w-8 transition-all duration-300 group-hover:w-12"
+            />
             <span className="text-primary tracking-widest">{blog.tag}</span>
           </div>
 
@@ -69,57 +72,48 @@ export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
         )}
       </div>
 
-      <div
-        className="mt-1 flex flex-col justify-between overflow-hidden"
-        aria-label="date-and-footer"
-      >
-        <div className={cn('flex-1', isHero ? 'mb-0' : 'mb-6')}>
-          {!isHero && (
-            <>
-              <span className="text-muted-foreground font-mono text-xs">{formattedDate}</span>
-              <p
-                className={cn(
-                  'text-foreground/60 mt-2 line-clamp-2 text-xs md:text-sm',
-                  'group-data-[variant=default]:text-xs group-data-[variant=default]:font-light',
-                )}
-              >
-                {blog.excerpt}
-              </p>
-            </>
-          )}
-        </div>
-
-        <div
-          className={cn(
-            'flex',
-            isHero &&
-              'border-border flex-col border-t py-3 md:flex-row md:items-center md:justify-between md:py-0',
-          )}
-        >
-          {isHero && (
-            <span className="text-muted-foreground inline-flex font-mono text-xs">
-              {formattedDate}
-            </span>
-          )}
-
-          <Link
-            to={`/blog/${blog.slug}`}
-            className="group/btn text-muted-foreground mt-0 inline-flex items-center gap-1 font-mono text-xs font-black tracking-widest uppercase"
+      {!isHero && (
+        <div className="mt-1 mb-6 flex-1 overflow-hidden">
+          <span className="text-muted-foreground font-mono text-xs">{formattedDate}</span>
+          <p
+            className={cn(
+              'text-foreground/60 mt-2 line-clamp-2 text-xs md:text-sm',
+              'group-data-[variant=default]:text-xs group-data-[variant=default]:font-light',
+            )}
           >
-            <span className="link-underline group-hover/btn:text-primary transition-colors">
-              {readButton}
-            </span>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className="group-hover/btn:bg-primary rounded-full group-hover/btn:text-white"
-            >
-              <span className="transform transition-transform duration-300 group-hover/btn:rotate-45">
-                <ArrowRightIcon />
-              </span>
-            </Button>
-          </Link>
+            {blog.excerpt}
+          </p>
         </div>
+      )}
+
+      <div
+        className={cn(
+          'mt-1 flex',
+          isHero &&
+            'border-border flex-col border-t py-3 md:flex-row md:items-center md:justify-between md:py-0',
+        )}
+      >
+        {isHero && (
+          <span className="text-muted-foreground inline-flex font-mono text-xs">
+            {formattedDate}
+          </span>
+        )}
+
+        <Link
+          to={`/blog/${blog.slug}`}
+          className="group/btn text-muted-foreground inline-flex items-center gap-1 font-mono text-xs font-black tracking-widest uppercase"
+        >
+          <span className="link-underline group-hover/btn:text-primary transition-colors">
+            {readButton}
+          </span>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="group-hover/btn:bg-primary rounded-full group-hover/btn:text-white"
+          >
+            <ArrowRightIcon className="transform transition-transform duration-300 group-hover/btn:rotate-45" />
+          </Button>
+        </Link>
       </div>
     </div>
   );

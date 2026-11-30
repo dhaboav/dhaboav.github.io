@@ -1,6 +1,6 @@
 # 🚀 My Portfolio Website
 
-A modern, responsive personal portfolio built with **React**, **TypeScript**, and **TailwindCSS**.
+A modern, responsive personal portfolio built with **React**, **TypeScript**, and **Tailwind CSS**.
 Hosted on **GitHub Pages**.
 
 ## ✨ Features

@@ -14,10 +14,10 @@ import {
   CardHeader,
   CardTitle,
 } from '@/shared/ui/card';
+import { ShowMore } from '@/shared/ui/show-more';
 import { Github } from '@/shared/ui/sns-icon';
 
 import { SectionHeading } from './section-heading';
-import { ShowMore } from './show-more';
 
 const PROJECT_LIMIT = 3;
 
