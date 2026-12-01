@@ -1,16 +1,19 @@
 {
-  "name": "Personal Web",
+  "name": "portfolio",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:5-24-trixie",
   "forwardPorts": [5173],
   "portsAttributes": { "5173": { "label": "App" } },
   "otherPortsAttributes": { "onAutoForward": "ignore" },
   "features": {
-    "ghcr.io/devcontainers-extra/features/pnpm:2": {}
+    "ghcr.io/devcontainers-extra/features/pnpm:2": {
+      "version": "12.18.0"
+    }
   },
   "customizations": {
     "vscode": {
       "extensions": [
         "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
         "bradlc.vscode-tailwindcss",
         "oderwat.indent-rainbow"
       ]

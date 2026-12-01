@@ -21,7 +21,7 @@ LICENCE
 
 # Linting and formatting configs
 .prettierrc
-.eslintrc*
+.eslint.config.js
 
 # Local environment variables
 .env*

@@ -10,7 +10,7 @@ import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 
 const blogCardVariants = cva(
-  'hover:border-primary group border-border bg-background relative flex h-full flex-col rounded-lg border p-4 transition-all',
+  'hover:border-primary group border-border bg-background relative flex h-full flex-col rounded-lg border p-4',
   {
     variants: {
       variant: {
@@ -45,7 +45,7 @@ export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
             <span className="text-foreground/70">/0{blog.id}</span>
             <span
               aria-hidden="true"
-              className="bg-foreground group-hover:bg-primary h-px w-8 transition-all duration-300 group-hover:w-12"
+              className="bg-foreground group-hover:bg-primary transition-color h-px w-8 duration-300 group-hover:w-12"
             />
             <span className="text-primary tracking-widest">{blog.tag}</span>
           </div>

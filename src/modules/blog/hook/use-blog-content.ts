@@ -11,7 +11,7 @@ const blogFiles = import.meta.glob('/resources/blog/*.md', {
 export function useBlogContent() {
   const { slug } = useParams<{ slug: string }>();
 
-  const [content, setContent] = useState<string>('');
+  const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
 

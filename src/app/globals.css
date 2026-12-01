@@ -127,8 +127,8 @@
 @utility lift {
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
     border-color 0.25s ease;
+
   &:hover {
     transform: translateY(-4px);
     border-color: color-mix(in oklab, var(--primary) 55%, transparent);

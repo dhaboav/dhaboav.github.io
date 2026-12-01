@@ -25,7 +25,9 @@ export function AboutSection() {
             <img
               src={profileImage}
               alt={personalData.brandName}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
+
               width={640}
               height={480}
               onContextMenu={(e) => e.preventDefault()}

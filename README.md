@@ -3,6 +3,8 @@
 A modern, responsive personal portfolio built with **React**, **TypeScript**, and **Tailwind CSS**.
 Hosted on **GitHub Pages**.
 
+![UI Showcase](public/ui-showcase.avif)
+
 ## ✨ Features
 
 - **Responsive Design**: Optimized for desktop, tablet, and mobile.
@@ -30,9 +32,7 @@ If you use VS Code with the **Dev Containers** extension:
 1. Open the repository in VS Code.
 2. Press `Ctrl/Cmd + Shift + P` and select **Dev Containers: Reopen in Container**.
 
-Open `http://localhost:5173` in your browser.
-
-#### Option B: Local Enviroment
+#### Option B: Local Environment
 
 ```bash
 git clone https://github.com/dhaboav/dhaboav.github.io.git
@@ -40,6 +40,22 @@ cd dhaboav.github.io
 pnpm install
 pnpm dev
 ```
+
+#### Option C: Docker (Production)
+
+Build the production image:
+
+```bash
+docker build -t portfolio .
+```
+
+Run the container:
+
+```bash
+docker run -d --name portfolio -p 5173:80 --restart unless-stopped portfolio
+```
+
+> **Note:** All options use port 5173. Run only one option at a time to avoid port conflicts.
 
 ## 📦 Build & Deploy
 
