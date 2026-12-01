@@ -1,3 +1,4 @@
+import { rmSync } from 'fs';
 import { resolve } from 'path';
 
 import tailwindcss from '@tailwindcss/vite';
@@ -13,7 +14,16 @@ export default defineConfig({
       '@': resolve(import.meta.dirname, './src'),
     },
   },
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'exclude-one-file',
+      closeBundle() {
+        rmSync(resolve('dist', 'ui-showcase.avif'), { force: true });
+      },
+    },
+  ],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
