@@ -70,5 +70,13 @@
     "tag": "Book Review",
     "title": "Review buku From Bitter to Better: Ketika Nasihat Positif Terasa Belum Cukup",
     "excerpt": "Opini jujur tentang From Bitter to Better karya Sarinah, sebuah buku pengembangan diri yang mengangkat berbagai persoalan kehidupan kaum muda. Menawarkan banyak nasihat positif, tetapi apakah cukup untuk memberikan perspektif dan pemahaman yang lebih mendalam?"
+  },
+  {
+    "id": 10,
+    "slug": "review-buku-setelah-melompat",
+    "dateISO": "2026-12-08",
+    "tag": "Book Review",
+    "title": "Review buku Setelah Melompat Aku Ingin Hidup",
+    "excerpt": "Di balik kisah tentang kematian, tersimpan refleksi tentang kehidupan dan alasan untuk terus menjalaninya."
   }
 ]
