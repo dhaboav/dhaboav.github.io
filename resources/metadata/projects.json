@@ -2,7 +2,8 @@
   {
     "id": 1,
     "techStack": ["Typescript", "NextJS", "React"],
-    "repoLink": "https://github.com/dhaboav/ReadQuest"
+    "repoLink": "https://github.com/dhaboav/ReadQuest",
+    "demoLink": "https://read-quest-six.vercel.app"
   },
   {
     "id": 2,
@@ -12,7 +13,6 @@
   {
     "id": 3,
     "techStack": ["Python", "CTK", "Socket Programming"],
-    "repoLink": "https://github.com/dhaboav/robot-basestation",
-    "babi": "rew"
+    "repoLink": "https://github.com/dhaboav/robot-basestation"
   }
 ]

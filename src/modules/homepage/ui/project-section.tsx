@@ -5,7 +5,7 @@ import { useState } from 'react';
 import type { ProjectItem } from '@/shared/data/types';
 import { useI18n } from '@/shared/i18n/useI18n';
 import { Badge } from '@/shared/ui/badge';
-import { Button, buttonVariants } from '@/shared/ui/button';
+import { buttonVariants } from '@/shared/ui/button';
 import {
   Card,
   CardContent,
@@ -89,13 +89,19 @@ function ProjectCard({ ...props }: ProjectItem) {
         </a>
 
         {props.demoLink && (
-          <Button
-            className="hover:border-primary flex h-11 flex-row gap-2 bg-transparent font-mono text-xs hover:bg-transparent"
-            variant="outline"
+          <a
+            href={props.demoLink}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({
+              variant: 'outline',
+              className:
+                'bg-input hover:border-primary gap-2 font-mono text-xs hover:bg-transparent',
+            })}
           >
             <ExternalLinkIcon />
             Demo
-          </Button>
+          </a>
         )}
       </CardFooter>
     </Card>
