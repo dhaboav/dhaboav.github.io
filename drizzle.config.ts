@@ -1,12 +1,12 @@
-import { config } from "dotenv";
-import { defineConfig } from "drizzle-kit";
+import { config } from 'dotenv';
+import { defineConfig } from 'drizzle-kit';
 
-config({ path: ".env.local" });
+config({ path: '.env.local' });
 
 export default defineConfig({
-  schema: "./src/db/schema.ts",
-  out: "./migrations",
-  dialect: "postgresql",
+  schema: './src/db/schema.ts',
+  out: './migrations',
+  dialect: 'postgresql',
   dbCredentials: {
     host: process.env.POSTGRES_HOST!,
     port: Number(process.env.POSTGRES_PORT ?? 5432),

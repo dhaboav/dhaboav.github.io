@@ -1,7 +1,11 @@
 {
-  "name": "static",
-  "version": "0.1.0",
+  "name": "portfolio",
+  "version": "3.4",
   "private": true,
+  "description": "My portfolio website.",
+  "author": "Dhammiko Bodhi Avatara",
+  "license": "MIT",
+  "keywords": ["portfolio", "website", "tailwindcss", "react"],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,13 +18,22 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-table": "^9.3.1",
     "@types/pg": "^8.23.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
     "dotenv": "^18.0.10",
     "drizzle-orm": "1.0.0-rc.6",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
+    "next-themes": "^0.4.6",
     "pg": "^8.23.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "shadcn": "^4.24.1",
+    "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
@@ -32,5 +45,13 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.30.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dhaboav/dhaboav.github.io.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dhaboav/dhaboav.github.io/issues"
+  },
+  "homepage": "https://github.com/dhaboav/dhaboav.github.io#readme"
 }
