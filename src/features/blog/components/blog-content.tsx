@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
+import { formatDate } from '@/lib/formatDate';
 import { getBlogContentAction } from '../blog-action';
 import type { BlogContent as BC } from '../blog-types';
 
@@ -22,7 +23,7 @@ export function BlogContent({ initialData }: { initialData: BC }) {
         <h1 className="mb-4 text-4xl leading-tight font-extrabold tracking-tight lg:text-5xl">
           {data.title}
         </h1>
-        <p className="font-mono text-xs text-slate-400"></p>
+        <p className="font-mono text-xs text-slate-400">{formatDate(data.date)}</p>
       </header>
 
       <div className="prose max-w-none">{data.content}</div>
@@ -32,7 +33,7 @@ export function BlogContent({ initialData }: { initialData: BC }) {
           href="/blogs"
           className="text-primary link-underline font-mono text-xs transition-colors"
         >
-          ←
+          ← Back to List
         </Link>
       </footer>
     </article>

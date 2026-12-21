@@ -5,8 +5,9 @@ import { Navbar } from '@/components/layout/navbar/navbar';
 import { Providers } from './providers';
 
 import './globals.css';
-import { Footer } from '@/components/layout/footer';
 import { BackToTop } from '@/components/layout/back-to-top/back-to-top';
+import { Footer } from '@/components/layout/footer';
+import { Toaster } from '@/components/ui/toast';
 
 const geist = Geist({
   subsets: ['latin'],
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
           <Footer />
           <BackToTop />
+          <Toaster />
         </Providers>
       </body>
     </html>

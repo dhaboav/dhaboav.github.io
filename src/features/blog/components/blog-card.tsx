@@ -4,6 +4,7 @@ import { ArrowRightIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { formatDate } from '@/lib/formatDate';
 import type { Blogs } from '../blog-types';
 
 const blogCardVariants = cva(
@@ -30,7 +31,6 @@ interface BlogCardProps {
 
 export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
   const isHero = variant === 'hero';
-  // const formattedDate = formatDate(blog.date);
 
   return (
     <div data-variant={variant} className={cn(blogCardVariants({ variant }))}>
@@ -44,9 +44,7 @@ export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
             />
             <span className="text-primary tracking-widest">{blog.tag}</span>
           </div>
-          {/* 
-{t.blogPage.latestBadge} */}
-          {isHero && <Badge className="flex uppercase md:p-4">ey</Badge>}
+          {isHero && <Badge className="flex uppercase md:p-4">Latest</Badge>}
         </div>
 
         <h2
@@ -70,7 +68,7 @@ export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
 
       {!isHero && (
         <div className="mt-1 mb-6 flex-1 overflow-hidden">
-          <span className="text-muted-foreground font-mono text-xs">12</span>
+          <span className="text-muted-foreground font-mono text-xs">{formatDate(blog.date)}</span>
           <p
             className={cn(
               'text-foreground/60 mt-2 line-clamp-2 text-xs md:text-sm',
@@ -89,13 +87,19 @@ export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
             'border-border flex-col border-t py-3 md:flex-row md:items-center md:justify-between md:py-0',
         )}
       >
-        {isHero && <span className="text-muted-foreground inline-flex font-mono text-xs">2</span>}
+        {isHero && (
+          <span className="text-muted-foreground inline-flex font-mono text-xs">
+            {formatDate(blog.date)}
+          </span>
+        )}
 
         <Link
           href={`/blogs/${blog.id}`}
           className="group/btn text-muted-foreground inline-flex items-center gap-1 font-mono text-xs font-black tracking-widest uppercase"
         >
-          <span className="link-underline group-hover/btn:text-primary transition-colors">er</span>
+          <span className="link-underline group-hover/btn:text-primary transition-colors">
+            Read
+          </span>
           <Button
             variant="ghost"
             size="icon-sm"
@@ -108,5 +112,3 @@ export function BlogCard({ blog, variant = 'default' }: BlogCardProps) {
     </div>
   );
 }
-
-//  {t.blogPage.readButton}

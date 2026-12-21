@@ -8,11 +8,11 @@ import { useNavbar } from './use-navbar';
 export function Navbar() {
   const { isScrolled } = useNavbar();
   const navLinks = [
-    { href: '/#about', label: 'label' },
-    { href: '/#experiences', label: 'label' },
-    { href: '/#projects', label: 'label' },
-    { href: '/#contact', label: 'label' },
-    { href: '/blogs', label: 'label' },
+    { href: '/#about', label: 'About' },
+    { href: '/#experiences', label: 'Experiences' },
+    { href: '/#projects', label: 'Projects' },
+    { href: '/#contact', label: 'Contact' },
+    { href: '/blogs', label: 'Blogs' },
   ];
 
   return (

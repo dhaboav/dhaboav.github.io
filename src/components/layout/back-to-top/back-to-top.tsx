@@ -2,9 +2,8 @@
 
 import { cn } from 'cn';
 import { ChevronUpIcon } from 'lucide-react';
-
-import { useBackToTop } from './use-back-to-top';
 import { Button } from '@/components/ui/button';
+import { useBackToTop } from './use-back-to-top';
 
 export function BackToTop() {
   const { isVisible, scrollToTop } = useBackToTop();

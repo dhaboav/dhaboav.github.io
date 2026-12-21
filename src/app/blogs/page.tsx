@@ -19,20 +19,15 @@ export default function BlogsPage() {
       />
 
       <header className="relative mx-auto max-w-6xl">
-        <div className="text-foreground/80 absolute -top-20 left-[55%] hidden font-sans text-9xl font-black tracking-tighter select-none lg:block">
-          {/* {t.blogPage.headerTag} */}te
-        </div>
-
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            {/* {t.blogPage.headerTag} */}
             <span className="text-primary font-mono text-xs font-bold tracking-[0.3em] uppercase">
-              //
+              // Archive
             </span>
             <h1 className="font-display text-4xl leading-[0.9] font-extrabold tracking-tighter uppercase md:text-6xl">
-              <span>w</span> {/*{t.blogPage.headerTitle.part1} */}
+              <span>Learning</span>
               <span className="block font-serif font-normal normal-case italic lg:ml-[0.25em] lg:inline">
-                {/* {t.blogPage.headerTitle.part2} */}2
+                Notes
               </span>
             </h1>
           </div>
