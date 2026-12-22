@@ -2,9 +2,11 @@
 
 import { cn } from 'cn';
 import Link from 'next/link';
+
+import appConfig from '@/config/app-config';
+
 import { ThemeToggle } from './theme-toggle';
 import { useNavbar } from './use-navbar';
-import appConfig from '@/config/app-config';
 
 export function Navbar() {
   const { isScrolled } = useNavbar();

@@ -2,25 +2,28 @@
 
 import { MoonIcon, SunIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+
 import { Toggle } from '@/components/ui/toggle';
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
 
-  useEffect(() => setMounted(true), []);
-  if (!mounted) {
-    return null;
-  }
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+
+  if (!mounted) return null;
 
   return (
     <Toggle
       size="sm"
       className="text-zinc-400"
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
-      {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+      {resolvedTheme === 'dark' ? <MoonIcon /> : <SunIcon />}
     </Toggle>
   );
 }

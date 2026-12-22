@@ -1,7 +1,9 @@
 import Image from 'next/image';
-import { SectionHeader } from '@/features/portfolio/components/section-header';
-import { EditorCard } from './editor-card';
+
 import appConfig from '@/config/app-config';
+import { SectionHeader } from '@/features/portfolio/components/section-header';
+
+import { EditorCard } from './editor-card';
 
 export function AboutSection() {
   return (
@@ -30,7 +32,7 @@ export function AboutSection() {
 
             <div className="text-muted-foreground mb-4 text-base leading-relaxed">
               <p>
-                I'm a software developer who enjoys building practical software and solving
+                I&apos;m a software developer who enjoys building practical software and solving
                 real-world problems. I value clean, maintainable code and continuous learning.
                 Outside of programming, I enjoy reading, watching anime, and playing games.
               </p>

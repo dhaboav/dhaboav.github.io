@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
+
 import { SectionHeader } from '@/features/portfolio/components/section-header';
 import { getProjectsAction } from '@/features/portfolio/portfolio-actions';
+
 import { ProjectRender } from './project-render';
 
 export function ProjectSection() {

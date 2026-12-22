@@ -1,11 +1,13 @@
 'use client';
 
-import { ShowMore } from '@/components/ui/show-more';
-import { useState } from 'react';
-import { ProjectCard } from './project-card';
-import { ProjectItem } from '@/features/portfolio/portfolio-types';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+
+import { ShowMore } from '@/components/ui/show-more';
 import { getProjectsAction } from '@/features/portfolio/portfolio-actions';
+import { ProjectItem } from '@/features/portfolio/portfolio-types';
+
+import { ProjectCard } from './project-card';
 
 interface ProjectRenderProps {
   initialData: ProjectItem[];

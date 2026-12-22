@@ -1,8 +1,10 @@
 'use client';
 
-import { reset, type SubmitHandler, useForm } from '@formisch/react';
+import { type SubmitHandler, reset, useForm } from '@formisch/react';
 import { useState } from 'react';
+
 import { toast } from '@/components/ui/toast';
+
 import { ContactFormSchema } from './contact-schema';
 
 export function useContact() {

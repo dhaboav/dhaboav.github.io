@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+
+import appConfig from '@/config/app-config';
 import { getBlogsAction } from '@/features/blog/blog-action';
 import { BlogList } from '@/features/blog/components/blog-list';
 import { BlogListSkeleton } from '@/features/blog/components/blog-list-skeleton';
-import appConfig from '@/config/app-config';
 
 export const metadata: Metadata = {
   title: `${appConfig.brand.name} · Blogs`,
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function BlogsPage() {
   return (
-    <main className="min-h-screen relative px-4 pt-20 md:pt-30 lg:pt-48">
+    <main className="relative min-h-screen px-4 pt-20 md:pt-30 lg:pt-48">
       <div
         className="grid-bg pointer-events-none absolute inset-0"
         aria-hidden="true"
@@ -23,7 +24,7 @@ export default function BlogsPage() {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
             <span className="text-primary font-mono text-xs font-bold tracking-[0.3em] uppercase">
-              // Archive
+              {'//'} Archive
             </span>
             <h1 className="font-display text-4xl leading-[0.9] font-extrabold tracking-tighter uppercase md:text-6xl">
               <span>Learning</span>

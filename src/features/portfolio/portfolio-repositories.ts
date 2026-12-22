@@ -1,9 +1,10 @@
+import { desc, eq, getTableColumns, sql } from 'drizzle-orm';
+
 import { db } from '@/db/drizzle';
 import { categories } from '@/db/schemas/categories';
 import { projects } from '@/db/schemas/projects';
 import { projectsToSkills } from '@/db/schemas/projects-to-skills';
 import { skills } from '@/db/schemas/skills';
-import { eq, getTableColumns, sql, desc } from 'drizzle-orm';
 
 const projectRepository = {
   async findAll() {

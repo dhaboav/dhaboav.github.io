@@ -1,5 +1,7 @@
 import * as t from 'drizzle-orm/pg-core';
+
 import { timestamps } from '@/db/utils/helper';
+
 import { tags } from './tags';
 
 export const blogs = t.snakeCase.table('blogs', {

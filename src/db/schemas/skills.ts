@@ -1,4 +1,5 @@
 import * as t from 'drizzle-orm/pg-core';
+
 import { categories } from './categories';
 
 export const skills = t.snakeCase.table('skills', {

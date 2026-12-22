@@ -5,13 +5,19 @@
   "description": "My portfolio website.",
   "author": "Dhammiko Bodhi Avatara",
   "license": "MIT",
-  "keywords": ["portfolio", "website", "tailwindcss", "react"],
+  "keywords": [
+    "portfolio",
+    "website",
+    "tailwindcss",
+    "react"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check",
-    "format": "biome format --write",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
     "db:push": "drizzle-kit push",
     "db:check": "drizzle-kit check",
     "db:migrate": "drizzle-kit migrate",
@@ -21,7 +27,7 @@
     "@base-ui/react": "^1.10.0",
     "@formisch/react": "^1.2.0",
     "@tanstack/react-query": "^5.108.9",
-    "@tanstack/react-table": "^9.3.1",
+    "@tanstack/react-table": "^9.3.3",
     "@types/pg": "^8.23.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -39,14 +45,19 @@
     "valibot": "^1.6.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.2",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "drizzle-kit": "1.0.0-rc.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.30.1",
   "repository": {

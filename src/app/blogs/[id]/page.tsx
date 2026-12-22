@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
+
+import appConfig from '@/config/app-config';
 import { getBlogContentAction } from '@/features/blog/blog-action';
 import { BlogContent } from '@/features/blog/components/blog-content';
 import { BlogContentSkeleton } from '@/features/blog/components/blog-content-skeleton';
-import appConfig from '@/config/app-config';
 
 export const metadata: Metadata = {
   title: `${appConfig.brand.name} · Blog Content`,

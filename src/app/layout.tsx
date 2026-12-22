@@ -1,14 +1,15 @@
 import { cn } from 'cn';
 import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
-import { Navbar } from '@/components/layout/navbar/navbar';
-import { Providers } from './providers';
 
-import './globals.css';
 import { BackToTop } from '@/components/layout/back-to-top/back-to-top';
 import { Footer } from '@/components/layout/footer';
+import { Navbar } from '@/components/layout/navbar/navbar';
 import { Toaster } from '@/components/ui/toast';
 import appConfig from '@/config/app-config';
+
+import './globals.css';
+import { Providers } from './providers';
 
 const geist = Geist({
   subsets: ['latin'],
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" suppressHydrationWarning className={cn('font-sans', geist.variable)}>
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <Providers>
           <Navbar />
           {children}

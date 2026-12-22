@@ -1,10 +1,11 @@
 'use client';
 
-import { Badge } from '@/components/ui/badge';
-import type { SkillItem } from '@/features/portfolio/portfolio-types';
 import { useQuery } from '@tanstack/react-query';
-import { getSkillsAction } from '@/features/portfolio/portfolio-actions';
+
+import { Badge } from '@/components/ui/badge';
 import appConfig from '@/config/app-config';
+import { getSkillsAction } from '@/features/portfolio/portfolio-actions';
+import type { SkillItem } from '@/features/portfolio/portfolio-types';
 
 const allowedCategories = ['Backend', 'Web', 'Database', 'Tools'];
 const nameSlug = appConfig.personal.name.toLowerCase().replaceAll(' ', '-');

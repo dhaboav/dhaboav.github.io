@@ -1,10 +1,12 @@
 import { ArrowRightIcon, BookOpenIcon, FileTextIcon } from 'lucide-react';
 import Link from 'next/link';
-import { buttonVariants } from '@/components/ui/button';
-import { TerminalCard } from './terminal-card';
 import { Suspense } from 'react';
-import { getSkillsAction } from '@/features/portfolio/portfolio-actions';
+
+import { buttonVariants } from '@/components/ui/button';
 import appConfig from '@/config/app-config';
+import { getSkillsAction } from '@/features/portfolio/portfolio-actions';
+
+import { TerminalCard } from './terminal-card';
 
 export function HeroSection() {
   return (

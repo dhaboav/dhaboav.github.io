@@ -1,4 +1,5 @@
 import { Github, Instagram, Linkedin } from '@/components/ui/sns-icon';
+
 import { SNSItem } from './app-config-types';
 
 const appConfig = {

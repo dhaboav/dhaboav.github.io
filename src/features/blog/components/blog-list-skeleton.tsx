@@ -3,7 +3,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 export function BlogListSkeleton() {
   return (
     <div>
-      <Skeleton className="w-full md:w-sm rounded-full h-8" />
+      <Skeleton className="h-8 w-full rounded-full md:w-sm" />
 
       <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-12">
         {/* Hero */}

@@ -6,16 +6,18 @@ import { cva } from 'class-variance-authority';
 import { cn } from 'cn';
 import { ListXIcon, SearchIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
+
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
 } from '@/components/ui/input-group';
-import { columns } from '@/features/blog/table/blog-table-columns';
-import { features } from '@/features/blog/table/blog-table-features';
 import { getBlogsAction } from '@/features/blog/blog-action';
 import type { Blogs } from '@/features/blog/blog-types';
+import { columns } from '@/features/blog/table/blog-table-columns';
+import { features } from '@/features/blog/table/blog-table-features';
+
 import { BlogCard } from './blog-card';
 
 // Function style helper
@@ -66,7 +68,7 @@ export function BlogList({ initialData }: { initialData: Blogs[] }) {
 
   return (
     <div>
-      <InputGroup className="w-full md:w-sm neo-brutalism rounded-full bg-input!">
+      <InputGroup className="neo-brutalism bg-input! w-full rounded-full md:w-sm">
         <InputGroupAddon>
           <SearchIcon />
         </InputGroupAddon>

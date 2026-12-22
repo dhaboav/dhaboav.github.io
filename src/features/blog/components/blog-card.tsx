@@ -1,11 +1,12 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { type VariantProps, cva } from 'class-variance-authority';
 import { cn } from 'cn';
 import { ArrowRightIcon } from 'lucide-react';
 import Link from 'next/link';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { formatDate } from '@/lib/formatDate';
 import type { Blogs } from '@/features/blog/blog-types';
+import { formatDate } from '@/lib/formatDate';
 
 const blogCardVariants = cva(
   'hover:border-primary group border-border bg-background relative flex h-full flex-col rounded-lg border p-4',
