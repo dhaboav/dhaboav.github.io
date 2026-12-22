@@ -8,6 +8,7 @@ import './globals.css';
 import { BackToTop } from '@/components/layout/back-to-top/back-to-top';
 import { Footer } from '@/components/layout/footer';
 import { Toaster } from '@/components/ui/toast';
+import appConfig from '@/config/app-config';
 
 const geist = Geist({
   subsets: ['latin'],
@@ -19,7 +20,7 @@ export async function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: 'Dhaboav',
+  title: `${appConfig.brand.name}`,
   description: 'Portfolio website and blogs',
 };
 

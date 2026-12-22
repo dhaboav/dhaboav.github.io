@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ShowMore } from '@/components/ui/show-more';
-import { SectionHeader } from '../section-header';
+import { SectionHeader } from '@/features/portfolio/components/section-header';
 import { ExperienceTimeline } from './experience-timeline';
 
 const EXP_LIMIT = 4;

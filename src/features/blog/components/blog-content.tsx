@@ -3,8 +3,8 @@
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
 import { formatDate } from '@/lib/formatDate';
-import { getBlogContentAction } from '../blog-action';
-import type { BlogContent as BC } from '../blog-types';
+import { getBlogContentAction } from '@/features/blog/blog-action';
+import type { BlogContent as BC } from '@/features/blog/blog-types';
 
 export function BlogContent({ initialData }: { initialData: BC }) {
   const { data } = useQuery({

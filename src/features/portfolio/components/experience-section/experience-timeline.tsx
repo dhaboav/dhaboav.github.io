@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import type { ExperienceItem } from '../../portfolio-types';
+import type { ExperienceItem } from '@/features/portfolio/portfolio-types';
 import { ExperienceCard } from './experience-card';
 
 interface ExperienceTimelineProps {

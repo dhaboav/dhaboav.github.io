@@ -4,9 +4,10 @@ import { Suspense } from 'react';
 import { getBlogContentAction } from '@/features/blog/blog-action';
 import { BlogContent } from '@/features/blog/components/blog-content';
 import { BlogContentSkeleton } from '@/features/blog/components/blog-content-skeleton';
+import appConfig from '@/config/app-config';
 
 export const metadata: Metadata = {
-  title: 'Dhaboav · Blog Content',
+  title: `${appConfig.brand.name} · Blog Content`,
   description: 'Content',
 };
 

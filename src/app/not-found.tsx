@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { buttonVariants } from '@/components/ui/button';
+import appConfig from '@/config/app-config';
 
 export const metadata: Metadata = {
-  title: 'Dhaboav · Not Found',
+  title: `${appConfig.brand.name} · Not Found`,
   description: 'The page you are looking for does not exist.',
 };
 

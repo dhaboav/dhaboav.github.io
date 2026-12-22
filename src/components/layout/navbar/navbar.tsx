@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import Link from 'next/link';
 import { ThemeToggle } from './theme-toggle';
 import { useNavbar } from './use-navbar';
+import appConfig from '@/config/app-config';
 
 export function Navbar() {
   const { isScrolled } = useNavbar();
@@ -29,7 +30,7 @@ export function Navbar() {
           <Link href="/#home" aria-label="logo">
             <h1 className="font-mono text-base font-bold">
               <span className="text-primary">~/</span>
-              Dhaboav
+              {appConfig.brand.name}
               <span className="blink-cursor text-primary">_</span>
             </h1>
           </Link>

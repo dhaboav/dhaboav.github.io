@@ -1,3 +1,5 @@
+import appConfig from '@/config/app-config';
+
 export function Footer() {
   return (
     <footer className="bg-background border-border border-t">
@@ -5,21 +7,21 @@ export function Footer() {
         <div>
           <h1 className="font-mono text-base font-bold">
             <span className="text-primary">~/</span>
-            Dhaboav
+            {appConfig.brand.name}
             <span className="blink-cursor text-primary">_</span>
           </h1>
           <p className="text-muted-foreground text-xs">
-            © 2025 Dhammiko Bodhi Avatara. All rights reserved.
+            © 2025 {appConfig.personal.name}. All rights reserved.
           </p>
         </div>
 
-        {/* <div className="text-foreground/80 flex gap-6">
-          {snsData.map(({ logo: Logo, href }, index) => (
-            <a href={href} key={index} className="hover:text-primary text-2xl">
+        <div className="text-foreground/80 flex gap-6">
+          {appConfig.snsLink.map(({ logo: Logo, ...props }) => (
+            <a href={props.href} key={props.name} className="hover:text-primary text-2xl">
               <Logo />
             </a>
           ))}
-        </div> */}
+        </div>
       </div>
     </footer>
   );

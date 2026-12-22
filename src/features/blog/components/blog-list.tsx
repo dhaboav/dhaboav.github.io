@@ -14,8 +14,8 @@ import {
 } from '@/components/ui/input-group';
 import { columns } from '@/features/blog/table/blog-table-columns';
 import { features } from '@/features/blog/table/blog-table-features';
-import { getBlogsAction } from '../blog-action';
-import type { Blogs } from '../blog-types';
+import { getBlogsAction } from '@/features/blog/blog-action';
+import type { Blogs } from '@/features/blog/blog-types';
 import { BlogCard } from './blog-card';
 
 // Function style helper

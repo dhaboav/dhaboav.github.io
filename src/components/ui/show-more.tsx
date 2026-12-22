@@ -12,7 +12,7 @@ interface ShowMoreProps {
 export function ShowMore({ expanded, hiddenCount, onToggle }: ShowMoreProps) {
   if (hiddenCount <= 0 && !expanded) return null;
 
-  const label = expanded ? 'showMore.collapse' : `xxx (${hiddenCount})`;
+  const label = expanded ? 'Show Less' : `Show More (${hiddenCount})`;
 
   return (
     <div className="mt-6 flex flex-col items-center gap-3">

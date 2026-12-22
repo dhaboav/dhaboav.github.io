@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import { SectionHeader } from '../section-header';
+import { SectionHeader } from '@/features/portfolio/components/section-header';
 import { EditorCard } from './editor-card';
+import appConfig from '@/config/app-config';
 
 export function AboutSection() {
   return (
@@ -11,14 +12,14 @@ export function AboutSection() {
           <div aria-label="profile">
             <Image
               src="/assets/profile.avif"
-              alt="Dhammiko Bodhi Avatara"
+              alt={appConfig.personal.name}
               width={640}
               height={480}
               className="border-border mx-auto h-full w-full overflow-hidden rounded-lg border object-cover md:max-w-xs"
             />
 
             <p className="text-muted-foreground mt-3 font-mono text-xs">
-              <span className="text-primary">$</span> whoami — Dhammiko Bodhi Avatara
+              <span className="text-primary">$</span> whoami — {appConfig.personal.name}
             </p>
           </div>
 

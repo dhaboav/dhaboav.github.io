@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Github } from '@/components/ui/sns-icon';
-import type { ProjectItem } from '../../portfolio-types';
+import type { ProjectItem } from '@/features/portfolio/portfolio-types';
 
 export function ProjectCard({ ...props }: ProjectItem) {
   return (
@@ -37,11 +37,11 @@ export function ProjectCard({ ...props }: ProjectItem) {
       <CardFooter
         className={cn(
           'grid gap-2 border-0 bg-transparent',
-          props.demoLink ? 'grid-cols-2' : 'grid-cols-1',
+          props.demoURL ? 'grid-cols-2' : 'grid-cols-1',
         )}
       >
         <a
-          href={props.repoLink}
+          href={props.repoURL ?? ''}
           target="_blank"
           rel="noreferrer"
           className={buttonVariants({
@@ -53,9 +53,9 @@ export function ProjectCard({ ...props }: ProjectItem) {
           Repo
         </a>
 
-        {props.demoLink && (
+        {props.demoURL && (
           <a
-            href={props.demoLink}
+            href={props.demoURL}
             target="_blank"
             rel="noreferrer"
             className={buttonVariants({

@@ -1,5 +1,3 @@
-import type { ComponentType, SVGProps } from 'react';
-
 export interface SkillItem {
   category: string;
   stack: string[];
@@ -21,11 +19,6 @@ export interface ProjectItem {
   title: string;
   description: string;
   techStack: string[];
-  repoLink?: string;
-  demoLink?: string;
+  repoURL?: string | null;
+  demoURL?: string | null;
 }
-
-export type SNSItem = {
-  logo: ComponentType<SVGProps<SVGSVGElement>>;
-  href: string;
-};

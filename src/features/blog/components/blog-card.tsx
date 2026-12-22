@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/lib/formatDate';
-import type { Blogs } from '../blog-types';
+import type { Blogs } from '@/features/blog/blog-types';
 
 const blogCardVariants = cva(
   'hover:border-primary group border-border bg-background relative flex h-full flex-col rounded-lg border p-4',

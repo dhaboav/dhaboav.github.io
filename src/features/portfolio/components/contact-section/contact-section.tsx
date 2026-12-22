@@ -6,17 +6,10 @@ import { SendIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { InputField, TextareaField } from '@/components/ui/shared-form-fields';
-import { Github, Instagram, Linkedin } from '@/components/ui/sns-icon';
 import { Spinner } from '@/components/ui/spinner';
-import type { SNSItem } from '../../portfolio-types';
-import { SectionHeader } from '../section-header';
+import { SectionHeader } from '@/features/portfolio/components/section-header';
 import { useContact } from './use-contact';
-
-export const snsData: SNSItem[] = [
-  { logo: Github, href: 'https://github.com/dhaboav' },
-  { logo: Linkedin, href: 'https://www.linkedin.com/in/dhaboav' },
-  { logo: Instagram, href: 'https://www.instagram.com/dhaboav' },
-];
+import appConfig from '@/config/app-config';
 
 export function ContactSection() {
   const { form, isLoading, handleSubmit } = useContact();
@@ -31,10 +24,10 @@ export function ContactSection() {
               Open to job opportunities, collaborations, and new challenges. Feel free to reach out!
             </p>
             <div className="text-foreground/80 flex gap-6">
-              {snsData.map(({ logo: Logo, href }, index) => (
+              {appConfig.snsLink.map(({ logo: Logo, ...props }) => (
                 <a
-                  key={index}
-                  href={href}
+                  key={props.name}
+                  href={props.href}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-primary text-2xl transition-colors"

@@ -14,7 +14,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import type { ExperienceItem } from '../../portfolio-types';
+import type { ExperienceItem } from '@/features/portfolio/portfolio-types';
 
 export function ExperienceCard({ id, tags = [], highlights = [], ...props }: ExperienceItem) {
   const isTags = tags.length > 0;

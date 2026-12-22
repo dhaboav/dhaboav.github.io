@@ -2,30 +2,11 @@ import { ArrowRightIcon, BookOpenIcon, FileTextIcon } from 'lucide-react';
 import Link from 'next/link';
 import { buttonVariants } from '@/components/ui/button';
 import { TerminalCard } from './terminal-card';
-
-const skillsData = [
-  {
-    category: 'Web',
-    stack: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS'],
-  },
-  {
-    category: 'Database',
-    stack: ['PostgreSQL', 'MySQL'],
-  },
-  {
-    category: 'Tools',
-    stack: ['Git', 'Docker'],
-  },
-  {
-    category: 'Languages',
-    stack: ['Indonesian (Native)', 'English (Mid)', 'Japanese (Basic)'],
-  },
-];
+import { Suspense } from 'react';
+import { getSkillsAction } from '@/features/portfolio/portfolio-actions';
+import appConfig from '@/config/app-config';
 
 export function HeroSection() {
-  const skills = skillsData.filter((item) => item.category !== 'Languages');
-  const langs = skillsData.filter((item) => item.category === 'Languages');
-
   return (
     <section id="home" className="section-container md:pt-28 lg:pt-48">
       <div
@@ -41,7 +22,7 @@ export function HeroSection() {
           </p>
 
           <h1 className="text-4xl font-extrabold tracking-tight lg:text-6xl">
-            Dhammiko Bodhi Avatara.
+            {appConfig.personal.name}.
           </h1>
 
           <p className="text-muted-foreground max-w-xl text-base leading-relaxed lg:text-lg">
@@ -56,7 +37,7 @@ export function HeroSection() {
             </Link>
             <a
               href="/assets/resume-en.pdf"
-              download="Resume-Dhammiko-Bodhi-Avatara"
+              download={`Resume-${appConfig.personal.name}`}
               className={buttonVariants({
                 variant: 'secondary',
                 className: 'bg-input hover:bg-input/80 h-12 px-6',
@@ -76,8 +57,15 @@ export function HeroSection() {
           </div>
         </div>
 
-        <TerminalCard skills={skills} languanges={langs} />
+        <Suspense fallback={'loading...'}>
+          <TerminalCardSection />
+        </Suspense>
       </div>
     </section>
   );
+}
+
+async function TerminalCardSection() {
+  const skills = await getSkillsAction();
+  return <TerminalCard initialData={skills} />;
 }

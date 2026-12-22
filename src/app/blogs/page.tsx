@@ -3,9 +3,10 @@ import { Suspense } from 'react';
 import { getBlogsAction } from '@/features/blog/blog-action';
 import { BlogList } from '@/features/blog/components/blog-list';
 import { BlogListSkeleton } from '@/features/blog/components/blog-list-skeleton';
+import appConfig from '@/config/app-config';
 
 export const metadata: Metadata = {
-  title: 'Dhaboav · Blogs',
+  title: `${appConfig.brand.name} · Blogs`,
   description: 'List of all personal blogs',
 };
 

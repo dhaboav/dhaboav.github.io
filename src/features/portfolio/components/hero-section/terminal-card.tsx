@@ -1,12 +1,25 @@
+'use client';
+
 import { Badge } from '@/components/ui/badge';
-import type { SkillItem } from '../../portfolio-types';
+import type { SkillItem } from '@/features/portfolio/portfolio-types';
+import { useQuery } from '@tanstack/react-query';
+import { getSkillsAction } from '@/features/portfolio/portfolio-actions';
+import appConfig from '@/config/app-config';
 
-interface TerminalCardProps {
-  skills: SkillItem[];
-  languanges: SkillItem[];
-}
+const allowedCategories = ['Backend', 'Web', 'Database', 'Tools'];
+const nameSlug = appConfig.personal.name.toLowerCase().replaceAll(' ', '-');
 
-export function TerminalCard({ skills, languanges }: TerminalCardProps) {
+export function TerminalCard({ initialData }: { initialData: SkillItem[] }) {
+  const { data } = useQuery({
+    queryKey: ['skills'],
+    queryFn: getSkillsAction,
+    initialData,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const skills = data.filter((item) => allowedCategories.includes(item.category));
+  const langs = data.filter((item) => item.category === 'Languages');
+
   return (
     <div className="border-border bg-card rounded-lg border">
       <div
@@ -24,7 +37,7 @@ export function TerminalCard({ skills, languanges }: TerminalCardProps) {
           <p className="text-muted-foreground">
             <span className="text-primary">$</span> whoami
           </p>
-          <p>dhammiko-bodhi-avatara — open to collaborations</p>
+          <p>{nameSlug} — open to collaborations</p>
         </div>
 
         <div>
@@ -45,7 +58,7 @@ export function TerminalCard({ skills, languanges }: TerminalCardProps) {
           </p>
 
           <div className="flex flex-wrap gap-2">
-            {languanges.flatMap((item) =>
+            {langs.flatMap((item) =>
               item.stack.map((language) => (
                 <Badge key={language} className="bg-primary/20 text-primary rounded-none">
                   {language}
